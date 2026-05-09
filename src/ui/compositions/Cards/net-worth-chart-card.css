@@ -1,0 +1,65 @@
+.net-worth-chart-card__subtitle {
+  color: var(--sds-color-text-default-secondary);
+}
+
+.net-worth-chart-card__chart {
+  display: block;
+  height: auto;
+  max-width: 100%;
+  width: 100%;
+}
+
+.net-worth-chart-card__legend {
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.net-worth-chart-card__legend-item {
+  align-items: center;
+  display: inline-flex;
+  gap: var(--sds-size-space-200);
+}
+
+.net-worth-chart-card__legend-swatch {
+  border-radius: 50%;
+  flex-shrink: 0;
+  height: 14px;
+  width: 14px;
+}
+
+.net-worth-chart-card__legend-swatch--net-worth {
+  background: var(--net-worth-chart-series-net-worth);
+}
+
+.net-worth-chart-card__legend-swatch--assets {
+  background: var(--net-worth-chart-series-assets);
+}
+
+.net-worth-chart-card__legend-swatch--liabilities {
+  background: var(--net-worth-chart-series-liabilities);
+}
+
+.net-worth-chart-card__legend-label {
+  color: var(--net-worth-chart-legend-color, inherit);
+  font: var(--sds-font-body-small);
+  line-height: var(--global-line-height-body);
+  white-space: nowrap;
+}
+
+.net-worth-chart-card__legend-label--net-worth {
+  --net-worth-chart-legend-color: var(--net-worth-chart-series-net-worth);
+}
+
+.net-worth-chart-card__legend-label--assets {
+  --net-worth-chart-legend-color: var(--net-worth-chart-series-assets);
+}
+
+.net-worth-chart-card__legend-label--liabilities {
+  --net-worth-chart-legend-color: var(--net-worth-chart-series-liabilities);
+}
+
+.net-worth-chart-card {
+  --net-worth-chart-series-net-worth: var(--sds-color-green-600);
+  --net-worth-chart-series-assets: #1a73e8;
+  --net-worth-chart-series-liabilities: var(--sds-color-red-600);
+}

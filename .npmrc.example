@@ -1,0 +1,24 @@
+# Copy to `.npmrc` in this folder (or merge into your user `~/.npmrc`).
+# Figma’s “paste this into .npmrc” snippet should go here — it tells npm
+# which registry to use for your scope and how to authenticate.
+#
+# Security: if the snippet includes a long token string, keep `.npmrc` local
+# only (this repo gitignores `.npmrc` so it is not committed).
+
+# --- Example: GitHub Packages for scope @your-org ---
+# @your-org:registry=https://npm.pkg.github.com
+# //npm.pkg.github.com/:_authToken=${GITHUB_TOKEN}
+# Then: export GITHUB_TOKEN=ghp_...   (classic PAT with write:packages)
+
+# --- Example: npmjs.com (private or public scoped package) ---
+# Often Figma only adds a registry line; auth may already be in ~/.npmrc from `npm login`
+# //registry.npmjs.org/:_authToken=${NPM_TOKEN}
+
+# Paste Figma’s lines below this comment (exactly as provided):
+
+# --- Public npm (npmjs) alongside Figma private scope ---
+# Default package.json in this repo is for Figma (@devmaprivate/... in .npmrc).
+# To publish the same library to registry.npmjs.org under another name, edit
+# publish/public.package.patch.json (use a scope NOT mapped to Figma here),
+# then: npm run publish:public
+# Ensure you are logged in for npmjs: npm login

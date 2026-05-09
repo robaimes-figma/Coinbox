@@ -1,0 +1,7 @@
+{
+  "name": "@devmadev/sds",
+  "publishConfig": {
+    "registry": "https://registry.npmjs.org/",
+    "access": "public"
+  }
+}

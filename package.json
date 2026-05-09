@@ -1,8 +1,44 @@
 {
-  "name": "sds",
-  "private": true,
-  "version": "0.0.0",
+  "name": "@devmadev/sds",
+  "private": false,
+  "version": "0.1.2",
+  "description": "Simple Design System (SDS): Figma-aligned React components, layout, compositions, and sample data.",
+  "keywords": [
+    "figma",
+    "design-system",
+    "react",
+    "react-aria",
+    "code-connect",
+    "sds"
+  ],
+  "license": "MIT",
   "type": "module",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/robaimes-figma/sds.git"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "sideEffects": [
+    "**/*.css"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/npm/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./styles.css": "./dist/assets/index.css"
+  },
+  "main": "./dist/index.js",
+  "module": "./dist/index.js",
+  "types": "./dist/npm/index.d.ts",
+  "files": [
+    "dist"
+  ],
   "scripts": {
     "app:dev": "vite",
     "app:build": "tsc && vite build",
@@ -11,11 +47,22 @@
     "storybook": "storybook dev -p 6006 --no-open",
     "storybook:build": "storybook build --output-dir dist/storybook",
     "build": "npm run app:build; npm run storybook:build",
+    "build:lib": "vite build --config vite.lib.config.ts",
+    "publish:public": "node scripts/publish-public.mjs",
+    "prepublishOnly": "npm run build:lib",
     "script:dev-resources": "cd scripts/dev-resources; node --env-file=../../.env app.mjs; cd -;",
     "script:icons": "cd scripts/icons; node --env-file=../../.env app.mjs --skip-rest-api; cd -;",
     "script:icons:rest": "cd scripts/icons; node --env-file=../../.env app.mjs; cd -;",
     "script:tokens": "cd scripts/tokens; node --env-file=../../.env app.mjs --skip-rest-api; cd -;",
     "script:tokens:rest": "cd scripts/tokens; node --env-file=../../.env app.mjs; cd -;"
+  },
+  "peerDependencies": {
+    "react": "^18.2.0",
+    "react-dom": "^18.2.0",
+    "react-aria-components": "^1.10.1"
+  },
+  "dependencies": {
+    "clsx": "^2.1.1"
   },
   "prettier": {
     "plugins": [
@@ -39,7 +86,6 @@
     "@typescript-eslint/eslint-plugin": "^6.0.0",
     "@typescript-eslint/parser": "^6.0.0",
     "@vitejs/plugin-react": "^4.0.3",
-    "clsx": "^2.1.1",
     "eslint": "^8.45.0",
     "eslint-plugin-react-hooks": "^4.6.0",
     "eslint-plugin-react-refresh": "^0.4.3",
@@ -50,6 +96,7 @@
     "react-dom": "^18.2.0",
     "storybook": "^8.6.12",
     "typescript": "^5.0.2",
-    "vite": "^6.3.5"
+    "vite": "^6.3.5",
+    "vite-plugin-dts": "^4.5.4"
   }
 }

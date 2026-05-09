@@ -61,6 +61,18 @@ With the above in mind, a fresh clone of the Simple Design System Figma file sho
 - Create and set your [Figma Auth Token](#figma-auth)
 - At that point, `npx figma connect publish` should work and your new file should have Code Connect.
 
+### Publishing the npm library (Figma private vs public npmjs)
+
+This repo is set up for **two publish targets** from one codebase:
+
+1. **Figma organization private registry** — `package.json` uses `@devmaprivate/sds` (or whatever scope Figma assigned). With Figma’s snippet in [`.npmrc`](./.npmrc) (gitignored; see [`.npmrc.example`](./.npmrc.example)), run `npm publish` as usual.
+
+2. **Public [npmjs](https://www.npmjs.com/)** — Edit [`publish/public.package.patch.json`](./publish/public.package.patch.json) and set `"name"` to a package name on a scope you control (it must **not** reuse a scope that your `.npmrc` sends to Figma’s registry). Then run `npm run publish:public`. That script temporarily merges the patch, builds, publishes to `registry.npmjs.org`, and restores `package.json`.
+
+The **version** in `package.json` is shared: bump it when either registry should get a new release.
+
+If you prefer a fully separate working copy (different branches or remotes), you can still use a second clone or [git worktree](https://git-scm.com/docs/git-worktree); the patch workflow avoids maintaining two trees.
+
 ## Structure
 
 All components and styles are in [src/ui](./src/ui). Within that directory, code is broken down into a few categories.

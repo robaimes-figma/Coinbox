@@ -2,7 +2,11 @@ import { clsx } from "clsx";
 import { useMediaQuery } from "hooks";
 import { Flex } from "layout";
 import { Link } from "primitives";
-import { ComponentPropsWithoutRef, ReactNode } from "react";
+import {
+  ComponentPropsWithoutRef,
+  type CSSProperties,
+  ReactNode,
+} from "react";
 import {
   Text as RACText,
   type TextProps as RACTextProps,
@@ -12,6 +16,13 @@ import "./text.css";
 type TextLineHeightProps = { lineHeight?: "body" | "single" };
 
 type TextTruncateProps = { lineClamp?: number };
+
+function lineClampStyle(
+  lineClamp: number | undefined,
+): CSSProperties | undefined {
+  if (lineClamp == null) return undefined;
+  return { "--text-truncate-line-clamp": lineClamp } as CSSProperties;
+}
 
 export type TextProps = TextTruncateProps & RACTextProps & TextLineHeightProps;
 export function Text({
@@ -27,9 +38,7 @@ export function Text({
     "text-body-base",
     `text-line-height-${lineHeight}`,
   );
-  const style = lineClamp
-    ? { "--text-truncate-line-clamp": lineClamp }
-    : undefined;
+  const style = lineClampStyle(lineClamp);
   return (
     <RACText
       style={style}
@@ -55,9 +64,7 @@ export function TextSmall({
     "text-body-small",
     `text-line-height-${lineHeight}`,
   );
-  const style = lineClamp
-    ? { "--text-truncate-line-clamp": lineClamp }
-    : undefined;
+  const style = lineClampStyle(lineClamp);
   return (
     <RACText
       style={style}
@@ -83,9 +90,7 @@ export function TextSmallStrong({
     "text-body-small-strong",
     `text-line-height-${lineHeight}`,
   );
-  const style = lineClamp
-    ? { "--text-truncate-line-clamp": lineClamp }
-    : undefined;
+  const style = lineClampStyle(lineClamp);
   return (
     <RACText
       style={style}
@@ -107,9 +112,7 @@ export function TextStrong({
     !!lineClamp && "text-truncate",
     "text-body-strong",
   );
-  const style = lineClamp
-    ? { "--text-truncate-line-clamp": lineClamp }
-    : undefined;
+  const style = lineClampStyle(lineClamp);
   return (
     <RACText
       style={style}
@@ -159,9 +162,7 @@ export function TextTitleHero({
     !!lineClamp && "text-truncate",
     "text-title-hero",
   );
-  const style = lineClamp
-    ? { "--text-truncate-line-clamp": lineClamp }
-    : undefined;
+  const style = lineClampStyle(lineClamp);
   return (
     <RACText
       style={style}
@@ -183,9 +184,7 @@ export function TextTitlePage({
     !!lineClamp && "text-truncate",
     "text-title-page",
   );
-  const style = lineClamp
-    ? { "--text-truncate-line-clamp": lineClamp }
-    : undefined;
+  const style = lineClampStyle(lineClamp);
   return (
     <RACText
       style={style}
@@ -207,9 +206,7 @@ export function TextSubtitle({
     !!lineClamp && "text-truncate",
     "text-subtitle",
   );
-  const style = lineClamp
-    ? { "--text-truncate-line-clamp": lineClamp }
-    : undefined;
+  const style = lineClampStyle(lineClamp);
   return (
     <RACText
       style={style}
@@ -231,9 +228,7 @@ export function TextHeading({
     !!lineClamp && "text-truncate",
     "text-heading",
   );
-  const style = lineClamp
-    ? { "--text-truncate-line-clamp": lineClamp }
-    : undefined;
+  const style = lineClampStyle(lineClamp);
   return (
     <RACText
       style={style}
@@ -255,9 +250,7 @@ export function TextSubheading({
     !!lineClamp && "text-truncate",
     "text-subheading",
   );
-  const style = lineClamp
-    ? { "--text-truncate-line-clamp": lineClamp }
-    : undefined;
+  const style = lineClampStyle(lineClamp);
   return (
     <RACText
       style={style}

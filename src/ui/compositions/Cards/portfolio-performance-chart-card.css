@@ -1,0 +1,73 @@
+.portfolio-performance-chart-card__subtitle {
+  color: var(--sds-color-text-default-secondary);
+}
+
+.portfolio-performance-chart-card__chart {
+  display: block;
+  height: auto;
+  max-width: 100%;
+  width: 100%;
+}
+
+.portfolio-performance-chart-card__legend {
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.portfolio-performance-chart-card__legend-item {
+  align-items: center;
+  display: inline-flex;
+  gap: var(--sds-size-space-200);
+}
+
+.portfolio-performance-chart-card__legend-swatch {
+  border-radius: 50%;
+  flex-shrink: 0;
+  height: 14px;
+  width: 14px;
+}
+
+.portfolio-performance-chart-card__legend-swatch--tax-deferred {
+  background: var(--portfolio-performance-chart-series-tax-deferred);
+}
+
+.portfolio-performance-chart-card__legend-swatch--ira {
+  background: var(--portfolio-performance-chart-series-ira);
+}
+
+.portfolio-performance-chart-card__legend-swatch--roth {
+  background: var(--portfolio-performance-chart-series-roth);
+}
+
+.portfolio-performance-chart-card__legend-label {
+  color: var(--portfolio-performance-chart-legend-color, inherit);
+  font: var(--sds-font-body-small);
+  line-height: var(--global-line-height-body);
+  white-space: nowrap;
+}
+
+.portfolio-performance-chart-card__legend-label--tax-deferred {
+  --portfolio-performance-chart-legend-color: var(
+    --portfolio-performance-chart-series-tax-deferred
+  );
+}
+
+.portfolio-performance-chart-card__legend-label--ira {
+  --portfolio-performance-chart-legend-color: var(
+    --portfolio-performance-chart-series-ira
+  );
+}
+
+.portfolio-performance-chart-card__legend-label--roth {
+  --portfolio-performance-chart-legend-color: var(
+    --portfolio-performance-chart-series-roth
+  );
+}
+
+.portfolio-performance-chart-card {
+  --portfolio-performance-chart-series-tax-deferred: var(
+    --sds-color-green-600
+  );
+  --portfolio-performance-chart-series-ira: #1a73e8;
+  --portfolio-performance-chart-series-roth: #7c5cff;
+}

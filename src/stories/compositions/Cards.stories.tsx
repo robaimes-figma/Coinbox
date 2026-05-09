@@ -1,6 +1,9 @@
 import type { Meta, StoryObj } from "@storybook/react";
 import {
   Card,
+  MobileHomeKpiTile,
+  NetWorthChartCard,
+  PortfolioPerformanceChartCard,
   PricingCard,
   ProductInfoCard,
   ReviewCard,
@@ -250,6 +253,35 @@ export const StoryStatsCard: StoryObj<typeof StatsCard> = {
         stat="120.4k"
         description="Directions"
       />
+    </Flex>
+  ),
+};
+
+export const StoryNetWorthChartCard: StoryObj<typeof NetWorthChartCard> = {
+  name: "Net Worth Chart Card",
+  render: () => (
+    <Flex container type="half" alignPrimary="center">
+      <NetWorthChartCard />
+    </Flex>
+  ),
+};
+
+export const StoryPortfolioPerformanceChartCard: StoryObj<
+  typeof PortfolioPerformanceChartCard
+> = {
+  name: "Portfolio Performance Chart Card",
+  render: () => (
+    <Flex container type="half" alignPrimary="center">
+      <PortfolioPerformanceChartCard />
+    </Flex>
+  ),
+};
+
+export const StoryMobileHomeKpiTile: StoryObj<typeof MobileHomeKpiTile> = {
+  name: "Mobile Home KPI Tile",
+  render: () => (
+    <Flex container type="half" alignPrimary="center">
+      <MobileHomeKpiTile />
     </Flex>
   ),
 };

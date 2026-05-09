@@ -1,0 +1,46 @@
+.kpi-stat-card {
+  flex: 1;
+  min-width: 0;
+}
+
+.kpi-stat-card__label {
+  color: var(--sds-color-text-default-secondary);
+}
+
+.kpi-stat-card__trend {
+  align-items: center;
+  display: inline-flex;
+  gap: var(--sds-size-space-200);
+}
+
+.kpi-stat-card__trend .icon {
+  flex-shrink: 0;
+}
+
+.kpi-stat-card__trend--positive {
+  color: var(--sds-color-text-positive-default);
+}
+
+.kpi-stat-card__trend--positive .icon {
+  --icon-color: var(--sds-color-icon-positive-default);
+}
+
+.kpi-stat-card__trend--negative {
+  color: var(--sds-color-text-danger-default);
+}
+
+.kpi-stat-card__trend--negative .icon {
+  --icon-color: var(--sds-color-icon-danger-default);
+}
+
+.kpi-stat-card__trend--neutral {
+  color: var(--sds-color-text-default-secondary);
+}
+
+.kpi-stat-card__trend--neutral .icon {
+  --icon-color: var(--sds-color-icon-default-default);
+}
+
+.mobile-home-kpi-tile {
+  width: 100%;
+}

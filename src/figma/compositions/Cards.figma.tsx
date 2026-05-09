@@ -1,6 +1,9 @@
 import { figma } from "@figma/code-connect";
 import {
   Card,
+  MobileHomeKpiTile,
+  NetWorthChartCard,
+  PortfolioPerformanceChartCard,
   PricingCard,
   ProductInfoCard,
   ReviewCard,
@@ -177,4 +180,32 @@ figma.connect(TestimonialCard, "<FIGMA_CARDS_TESTIMONIAL_CARD>", {
       username={avatarBlockProps.username}
     />
   ),
+});
+
+figma.connect(NetWorthChartCard, "<FIGMA_CARDS_NET_WORTH_CHART_CARD>", {
+  example: () => (
+    <NetWorthChartCard
+      heading="Net Worth"
+      subtitle="Trend across assets and liabilities"
+      rangeLabel="12 mo"
+    />
+  ),
+});
+
+figma.connect(
+  PortfolioPerformanceChartCard,
+  "<FIGMA_CARDS_PORTFOLIO_PERFORMANCE_CHART_CARD>",
+  {
+    example: () => (
+      <PortfolioPerformanceChartCard
+        heading="Portfolio Performance"
+        subtitle="401(k), IRA, and Roth over 12 months"
+        performanceLabel="+11.4%"
+      />
+    ),
+  },
+);
+
+figma.connect(MobileHomeKpiTile, "<FIGMA_CARDS_MOBILE_HOME_KPI_TILE>", {
+  example: () => <MobileHomeKpiTile />,
 });

@@ -1,5 +1,5 @@
 import clsx from "clsx";
-import { ComponentPropsWithoutRef } from "react";
+import { ComponentPropsWithoutRef, type CSSProperties } from "react";
 import "./flex.css";
 
 export type FlexProps = ComponentPropsWithoutRef<"div"> & {
@@ -33,13 +33,14 @@ export function Flex({
     gap && `flex-gap-${gap}`,
     wrap && `flex-wrap`,
   );
+  const flexVars = {
+    "--flex-align-primary": alignPrimary,
+    "--flex-align-secondary": alignSecondary,
+    "--flex-direction": direction,
+  } as CSSProperties;
   return (
     <div
-      style={{
-        "--flex-align-primary": alignPrimary,
-        "--flex-align-secondary": alignSecondary,
-        "--flex-direction": direction,
-      }}
+      style={flexVars}
       className={classNames}
       {...props}
     />
