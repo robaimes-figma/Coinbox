@@ -19,6 +19,20 @@ Whether you’re looking to use SDS to start a new project, or are looking for e
 - `npm run app:dev` will run server at [localhost:8000](http://localhost:8000) which renders contents of [App.tsx](src/App.tsx)
 - `npm run storybook` to start storybook at [localhost:6006](http://localhost:6006)
 
+## Deploy to GitHub Pages
+
+The [Deploy to GitHub Pages](.github/workflows/main.yml) workflow runs on every push to `main`.
+
+**One-time setup (required for a new repo):**
+
+1. Open [Coinbox → Settings → Pages](https://github.com/robaimes-figma/Coinbox/settings/pages)
+2. Under **Build and deployment**, set **Source** to **GitHub Actions**
+3. Re-run the failed workflow from the [Actions tab](https://github.com/robaimes-figma/Coinbox/actions), or push a new commit
+
+Until Pages is enabled with **GitHub Actions** as the source, the deploy job fails with `Get Pages site failed` / `HttpError: Not Found`.
+
+After a successful deploy, the site is published at `https://robaimes-figma.github.io/Coinbox/`.
+
 ### Figma Auth
 
 - [Create a Figma API token](https://www.figma.com/developers/api#authentication)
