@@ -1,0 +1,13 @@
+#!/bin/bash
+# Wait for the Vite dev server to be ready
+timeout=30
+while [ $timeout -gt 0 ]; do
+  if curl -s -o /dev/null -w "%{http_code}" http://localhost:8000 | grep -q "200"; then
+    echo "Dev server is ready"
+    exit 0
+  fi
+  sleep 1
+  timeout=$((timeout - 1))
+done
+echo "Timed out waiting for dev server"
+exit 1
