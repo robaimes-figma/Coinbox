@@ -1,0 +1,10 @@
+.coinbox-logo {
+  align-items: center;
+  display: inline-flex;
+  gap: var(--sds-size-space-200);
+}
+
+.coinbox-logo-mark {
+  display: block;
+  flex-shrink: 0;
+}

@@ -1,0 +1,24 @@
+.asset-avatar {
+  align-items: center;
+  background: var(--asset-avatar-color);
+  border-radius: 50%;
+  color: var(--sds-color-text-brand-on-brand);
+  display: inline-flex;
+  flex-shrink: 0;
+  justify-content: center;
+}
+
+.asset-avatar-size-small {
+  height: 1.75rem;
+  width: 1.75rem;
+}
+
+.asset-avatar-size-medium {
+  height: 2.25rem;
+  width: 2.25rem;
+}
+
+.asset-avatar-size-large {
+  height: 3rem;
+  width: 3rem;
+}
