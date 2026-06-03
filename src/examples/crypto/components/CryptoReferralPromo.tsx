@@ -42,7 +42,7 @@ export function CryptoReferralPromo({
           >
             <div className="crypto-dashboard__referral-avatar">
               <div className="crypto-dashboard__referral-avatar-glow">
-                <AssetAvatar color="#F7931A" size="large" symbol="BTC" />
+                <AssetAvatar color="#627EEA" size="large" symbol="ETH" />
               </div>
             </div>
 
@@ -53,11 +53,11 @@ export function CryptoReferralPromo({
               gap="200"
             >
               <TextTitlePage className="crypto-dashboard__referral-heading">
-                $25 in Bitcoin
+                $25 in Ethereum
               </TextTitlePage>
               <Text className="crypto-dashboard__muted crypto-dashboard__referral-text">
                 Invite a friend to Coinbox and you'll both receive $25 worth of
-                Bitcoin when they complete their first trade.
+                Ethereum when they complete their first trade.
               </Text>
             </Flex>
 

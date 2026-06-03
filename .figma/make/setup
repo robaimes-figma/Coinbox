@@ -1,0 +1,3 @@
+#!/bin/bash
+# Ensure Node.js is available (expected pre-installed)
+node --version
