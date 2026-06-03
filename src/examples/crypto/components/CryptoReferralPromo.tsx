@@ -72,7 +72,7 @@ export function CryptoReferralPromo({
 
             <Flex direction="column" gap="200" className="crypto-dashboard__referral-actions">
               <Button onPress={onClose}>Share invite link</Button>
-              <Button variant="secondary" onPress={onClose}>
+              <Button variant="neutral" onPress={onClose}>
                 Maybe later
               </Button>
             </Flex>

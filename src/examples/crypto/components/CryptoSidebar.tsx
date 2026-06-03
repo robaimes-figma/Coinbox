@@ -11,7 +11,6 @@ import { CoinboxLogo } from "compositions";
 import {
   Navigation,
   NavigationButton,
-  TextSmall,
   TextSmallStrong,
 } from "primitives";
 import type { ReactNode } from "react";
