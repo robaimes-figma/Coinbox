@@ -51,8 +51,13 @@ export function CryptoTradeModal({
       <Dialog>
         <Flex alignPrimary="space-between" alignSecondary="center" gap="300">
           <Flex alignSecondary="center" gap="200">
-            <AssetAvatar color={asset.color} size="small" symbol={asset.symbol} />
-            <DialogTitle>{asset.name}</DialogTitle>
+            <AssetAvatar
+              color={asset.color}
+              size="small"
+              symbol={asset.symbol}
+              style={{ gap: 0, marginInline: "9px" }}
+            />
+            <DialogTitle style={{ marginInline: "-32px" }}>{asset.name}</DialogTitle>
           </Flex>
           <DialogClose onPress={onClose} />
         </Flex>

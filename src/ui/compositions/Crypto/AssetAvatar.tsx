@@ -8,6 +8,7 @@ export type AssetAvatarProps = {
   color: string;
   size?: "small" | "medium" | "large";
   className?: string;
+  style?: CSSProperties;
 };
 
 /**
@@ -18,12 +19,13 @@ export function AssetAvatar({
   color,
   size = "medium",
   className,
+  style,
 }: AssetAvatarProps) {
   return (
     <span
       aria-hidden
       className={clsx("asset-avatar", `asset-avatar-size-${size}`, className)}
-      style={{ "--asset-avatar-color": color } as CSSProperties}
+      style={{ "--asset-avatar-color": color, ...style } as CSSProperties}
     >
       <TextSmallStrong lineHeight="single">{symbol.slice(0, 2)}</TextSmallStrong>
     </span>
