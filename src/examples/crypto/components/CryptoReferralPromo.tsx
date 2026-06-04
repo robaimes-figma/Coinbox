@@ -53,7 +53,7 @@ export function CryptoReferralPromo({
               gap="200"
             >
               <TextTitlePage className="crypto-dashboard__referral-heading">
-                $25 in Bitcoin
+                $25 in Ethereum
               </TextTitlePage>
               <Text className="crypto-dashboard__muted crypto-dashboard__referral-text">
                 Invite a friend to Coinbox and you'll both receive $25 worth of
