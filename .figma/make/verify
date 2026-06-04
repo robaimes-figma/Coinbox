@@ -1,0 +1,12 @@
+#!/bin/bash
+# Wait for the dev server to be reachable
+URL="${FIGMA_MAKE_URL:-http://localhost:${PORT:-5173}}"
+for i in $(seq 1 30); do
+  if curl -s -o /dev/null -w '' "$URL" 2>/dev/null; then
+    echo "Dev server is ready at $URL"
+    exit 0
+  fi
+  sleep 1
+done
+echo "Timed out waiting for dev server at $URL" >&2
+exit 1

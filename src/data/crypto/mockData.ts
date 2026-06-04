@@ -14,14 +14,15 @@ export type Asset = {
   history: { d: string; p: number }[];
 };
 
-function gen(base: number, n: number, vol = 0.05, seed = 1): number[] {
+function gen(base: number, n: number, vol = 0.05, seed = 1, drift = 0): number[] {
   const out: number[] = [];
   let v = base;
   let s = seed;
+  const driftPerStep = drift / n;
   for (let i = 0; i < n; i++) {
     s = (s * 9301 + 49297) % 233280;
     const r = s / 233280 - 0.5;
-    v = Math.max(0.01, v * (1 + r * vol));
+    v = Math.max(0.01, v * (1 + r * vol + driftPerStep));
     out.push(v);
   }
   return out;
@@ -48,7 +49,7 @@ export const ASSETS: Asset[] = [
     allTimeHigh: 73750,
     holdings: 0.4821,
     color: "#F7931A",
-    sparkline: gen(67000, 24, 0.02, 7),
+    sparkline: gen(67000, 24, 0.02, 7, 0.04),
     history: buildHistory(67000, 365, 3),
   },
   {
@@ -63,7 +64,7 @@ export const ASSETS: Asset[] = [
     allTimeHigh: 4878,
     holdings: 4.2,
     color: "#627EEA",
-    sparkline: gen(3500, 24, 0.025, 13),
+    sparkline: gen(3500, 24, 0.025, 13, -0.03),
     history: buildHistory(3500, 365, 11),
   },
   {
